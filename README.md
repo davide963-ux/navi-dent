@@ -82,6 +82,16 @@ The visual language is "Porcelain & petrol". It is grounded in the clinic itself
 - **Shape.** Tiered radii: panels `rounded-xl`, media `rounded-lg`, buttons `rounded-sm`. Large panels are inset from the page edges, like the hero frame.
 - **Motion.** There is one orchestrated page-load moment in the hero (CSS in `globals.css`, section "Hero"): the frame opens, the headline lines rise, then the content fades in, with a scroll-linked drift where supported. Treatments are sticky cards that stack as you scroll (desktop only). Reviews change only on user action. Elsewhere there are light `Reveal` fades. Everything respects `prefers-reduced-motion`.
 
+## 3D implant teardown
+
+The homepage section after the treatments, `src/components/implant/`, is a scroll-driven exploded view of a dental implant. As the visitor scrolls, it separates the crown, abutment screw, abutment and titanium fixture above a jawbone and gum half-section, describes each part, and reassembles them.
+
+- **Geometry.** Every part is generated in code (`geometry.ts`), so no model files are needed. The fixture and screw have true helical threads, the crown is a deformed superellipsoid with cusps, and the bone/gum is an extruded ridge with a canvas-drawn cancellous texture.
+- **Rendering.** Three.js and `@react-three/fiber`, lit by a procedural `RoomEnvironment`, so no HDRI download is needed.
+- **Performance.** The 3D bundle (~244 KB gzipped) is loaded with `next/dynamic` only when the section approaches the viewport.
+- **Fallbacks.** Under reduced motion it shows a static exploded view with every label. Without WebGL it shows a short message. On mobile the stacked sticky layout shows one part description at a time.
+- **Swapping in real models.** To use real GLB models later, replace the meshes inside each part group in `ImplantScene.tsx`. The explode logic only moves the groups.
+
 ## Open items for the clinic
 
 - **Logo.** The original logo files (`/navident-logo-header.png`, `/navident-logo-white.png`) return 404 on the live server. `src/components/ui/Logo.tsx` renders a typographic wordmark until the official SVG is supplied.

@@ -62,6 +62,23 @@ export const home = {
       },
     ],
   },
+  /**
+   * Implant teardown. Part descriptions follow the reference infographic supplied
+   * by the client; clinic-specific facts are from /en/treatments/crowns-bridges
+   * (in-house lab) and /en/treatments/all-on-4 (CE-certified, implant passport).
+   */
+  teardown: {
+    title: "See how each part works together to replace a missing tooth.",
+    intro: "Scroll to take a dental implant apart, part by part, then watch it go back together.",
+    parts: [
+      { name: "Dental crown", text: "The visible part that looks like your tooth. Ours are crafted in our in-house laboratory." },
+      { name: "Abutment screw", text: "Secures the abutment to the fixture." },
+      { name: "Abutment", text: "Connects the crown to the implant." },
+      { name: "Implant fixture", text: "Titanium post that integrates with your jawbone. CE-certified, with an implant passport." },
+      { name: "Jawbone", text: "Provides a strong foundation and holds the implant securely." },
+      { name: "Gum tissue", text: "Protects the implant and supports healthy healing." },
+    ],
+  },
   finalCta: {
     title: "Begin your journey to a perfect smile.",
     text: "Receive a comprehensive treatment plan and cost estimate from our medical team based on global clinical standards.",

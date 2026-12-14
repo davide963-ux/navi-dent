@@ -17,6 +17,7 @@ import { ReviewCarousel } from "@/components/sections/ReviewCarousel";
 import { PersonCard } from "@/components/sections/PersonCard";
 import { PostCard } from "@/components/sections/PostCard";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ImplantTeardown } from "@/components/implant/ImplantTeardown";
 
 type Props = { params: LocaleParams };
 
@@ -104,6 +105,18 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Implant teardown (3D, scroll-driven) */}
+      <div className="bg-paper">
+        <ImplantTeardown
+          parts={home.teardown.parts}
+          title={home.teardown.title}
+          intro={home.teardown.intro}
+          treatmentHref={lp(locale, routes.treatment("dental-implants"))}
+          priceLabel={`from ${formatEuro(c.treatments.find((t) => t.slug === "dental-implants")!.startingPrice)}`}
+          contactHref={`${contact}?treatment=dental-implants`}
+        />
+      </div>
 
       {/* Patient stories */}
       <section className="section-y overflow-hidden">
