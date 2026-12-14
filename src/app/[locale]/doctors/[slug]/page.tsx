@@ -68,14 +68,14 @@ export default async function DoctorPage({ params }: Props) {
                   <ul className="mt-8 flex flex-wrap gap-2">
                     {d.specialisations.map((s) => (
                       <li key={s.href}>
-                        <Link href={lp(locale, s.href)} className="inline-block border border-line px-3 py-1.5 font-mono text-[0.6875rem] text-ink uppercase hover:border-ink">
+                        <Link href={lp(locale, s.href)} className="inline-block border border-line px-3 py-1.5 text-[0.6875rem] text-ink hover:border-line">
                           {s.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 ) : d.focus ? (
-                  <p className="mt-6 text-sm tracking-wide text-accent">{d.focus.join(" · ")}</p>
+                  <p className="mt-6 text-sm tracking-wide text-accent">{d.focus.join(", ")}</p>
                 ) : null}
               </Reveal>
 
@@ -91,7 +91,7 @@ export default async function DoctorPage({ params }: Props) {
                 <Reveal delay={150} className="mt-12 grid gap-8 border-t border-line pt-10 sm:grid-cols-2">
                   {d.education ? (
                     <div>
-                      <h2 className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle uppercase">Education</h2>
+                      <h2 className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle">Education</h2>
                       <ul className="mt-4 space-y-3 text-[0.9375rem] text-ink">
                         {d.education.map((e) => (
                           <li key={e}>{e}</li>
@@ -101,7 +101,7 @@ export default async function DoctorPage({ params }: Props) {
                   ) : null}
                   {d.certifications ? (
                     <div>
-                      <h2 className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle uppercase">Certifications</h2>
+                      <h2 className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle">Certifications</h2>
                       <ul className="mt-4 space-y-3 text-[0.9375rem] text-ink">
                         {d.certifications.map((e) => (
                           <li key={e}>{e}</li>

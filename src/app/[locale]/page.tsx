@@ -8,12 +8,12 @@ import { lp, routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { formatEuro } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { GoogleIcon, Icon } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HeroVideo } from "@/components/sections/HeroVideo";
-import { TreatmentIndex } from "@/components/sections/TreatmentIndex";
-import { TestimonialCard } from "@/components/sections/TestimonialCard";
+import { Hero } from "@/components/sections/Hero";
+import { TreatmentStack } from "@/components/sections/TreatmentStack";
+import { ReviewCarousel } from "@/components/sections/ReviewCarousel";
 import { PersonCard } from "@/components/sections/PersonCard";
 import { PostCard } from "@/components/sections/PostCard";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -26,8 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/", title: home.seo.title, description: home.seo.description, absoluteTitle: true });
 }
 
-const meta = "font-mono text-[0.6875rem] tracking-[0.06em] uppercase";
-
 export default async function HomePage({ params }: Props) {
   const locale = await resolveLocale(params);
   const c = getContent(locale);
@@ -38,261 +36,200 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
-        <Image src="/images/hero-poster.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover grayscale-[35%]" />
-        <div className="absolute inset-0 -z-10 grayscale-[35%]">
-          <HeroVideo src="/media/hero.mp4" poster="/images/hero-poster.jpg" />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-ink/55" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+      <Hero
+        lines={["Premium dental", "care in Albania"]}
+        text={home.hero.text}
+        contactHref={contact}
+        whatsappHref={whatsappHref(whatsappMessages.general)}
+        facts={[
+          { label: "Average savings", value: "70% vs US/EU" },
+          { label: "Where", value: "Rruga Don Bosco, Tirana" },
+          { label: "Open", value: "Mon–Sat from 08:00" },
+        ]}
+      />
 
-        <div className="container-x flex flex-1 flex-col justify-end pt-32 pb-10 lg:pb-14">
-          <Reveal>
-            <p className={`${meta} text-white/60`}>{home.hero.eyebrow}</p>
-            <h1 className="display-xl mt-6 max-w-[14ch] text-balance">{home.hero.title}</h1>
-          </Reveal>
-
-          <Reveal delay={200} className="mt-12 grid gap-10 border-t border-white/20 pt-8 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/75">{home.hero.text}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href={contact} variant="light" arrow>
-                  Book Consultation
-                </ButtonLink>
-                <ButtonLink href={whatsappHref(whatsappMessages.general)} variant="outline-light" icon="whatsapp">
-                  WhatsApp
-                </ButtonLink>
-              </div>
-            </div>
-            <dl className={`grid grid-cols-2 gap-6 self-end sm:grid-cols-3 lg:col-span-6 lg:col-start-7 ${meta}`}>
-              <div>
-                <dt className="text-white/45">Average savings</dt>
-                <dd className="mt-2 text-white">70% vs US/EU</dd>
-              </div>
-              <div>
-                <dt className="text-white/45">Location</dt>
-                <dd className="mt-2 text-white">Rruga Don Bosco, Tirana</dd>
-              </div>
-              <div>
-                <dt className="text-white/45">Open</dt>
-                <dd className="mt-2 text-white">Mon–Fri 08–19 · Sat 08–12</dd>
-              </div>
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Facts */}
-      <section aria-labelledby="facts-heading" className="border-b border-line">
-        <h2 id="facts-heading" className="sr-only">
-          Navident in figures
-        </h2>
-        <div className="container-x grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal
-              key={s.label}
-              delay={i * 60}
-              className={`border-line py-10 lg:py-14 ${i % 2 ? "border-l pl-5 lg:pl-8" : "pr-5"} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-8" : ""}`}
-            >
-              <p className="text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-light tracking-[-0.05em] text-ink tabular-nums">
-                {s.prefix}
-                {s.value}
-                {s.suffix}
-              </p>
-              <p className={`${meta} mt-4 text-subtle`}>{s.label}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="border-t border-line">
-          <div className={`container-x flex flex-col gap-3 py-5 text-subtle md:flex-row md:justify-between ${meta}`}>
-            <p>
-              Patients from <span className="text-ink">{about.countries.join(" / ")}</span>
-            </p>
-            <p>
-              Materials <span className="text-ink">{about.brands.join(" / ")}</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 01 Treatments */}
+      {/* Introduction & facts */}
       <section className="section-y">
+        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-7">
+            <p className="display-md max-w-3xl text-balance text-ink">
+              European-level dentistry in the heart of Tirana since {site.foundedYear}, with our own laboratory and a team that speaks English and Italian.
+            </p>
+            <p className="lead mt-8 max-w-xl">
+              Each year we welcome hundreds of patients from {about.countries.slice(0, -1).join(", ")} and {about.countries.at(-1)}.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-sm text-muted">{s.label}</dt>
+                  <dd className="mt-1 text-[2.25rem] leading-none font-medium tracking-[-0.03em] text-petrol" style={{ fontVariationSettings: '"wdth" 82' }}>
+                    {s.prefix === "Est. " ? s.value : `${s.prefix}${s.value}${s.suffix}`}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 text-sm text-muted">Materials from {about.brands.join(", ")}.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Treatments */}
+      <section className="bg-paper pt-[clamp(4.5rem,9vw,8rem)] pb-[clamp(3rem,6vw,5rem)]">
         <div className="container-x">
           <SectionHeading
-            index="01"
-            eyebrow="Treatments"
-            title="Comprehensive dental care with transparent pricing."
-            text="From a single implant to a complete smile makeover — every treatment is planned in advance and quoted in writing in EUR."
+            eyebrow="Treatments and prices"
+            title="Every treatment planned in advance and quoted in writing."
+            action={
+              <ButtonLink href={lp(locale, routes.treatments)} variant="outline" arrow>
+                Compare all treatments
+              </ButtonLink>
+            }
           />
-          <div className="mt-16 lg:mt-20">
-            <TreatmentIndex
+          <div className="mt-14">
+            <TreatmentStack
               items={c.treatments.map((t) => ({
                 slug: t.slug,
                 name: t.name,
                 summary: t.summary,
+                highlights: t.benefits.slice(0, 3),
                 image: t.image,
                 imageAlt: t.imageAlt,
-                price: `From ${formatEuro(t.startingPrice)}`,
+                price: `From ${formatEuro(t.startingPrice)}${t.priceUnit ? ` ${t.priceUnit}` : ""}`,
                 href: lp(locale, routes.treatment(t.slug)),
+                contactHref: `${contact}?treatment=${t.slug}`,
               }))}
             />
-          </div>
-          <div className="mt-10 flex justify-end">
-            <ButtonLink href={lp(locale, routes.treatments)} variant="outline" arrow>
-              All treatments &amp; prices
-            </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* 02 Patient transformations */}
-      <section className="section-y border-t border-line bg-paper">
+      {/* Patient stories */}
+      <section className="section-y overflow-hidden">
         <div className="container-x">
           <SectionHeading
-            index="02"
-            eyebrow="Patient Transformations"
-            title="Case study results from international clientele."
+            eyebrow="Patient transformations"
+            title="Patients who travelled to us, in their own words."
             action={
               <ButtonLink href={lp(locale, routes.gallery)} variant="outline" arrow>
-                View Gallery
+                See the gallery
               </ButtonLink>
             }
           />
-          <div className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        </div>
+        <div className="container-x mt-14">
+          <ul className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
             {stories.map((s, i) => (
-              <Reveal key={s.name} delay={i * 80}>
+              <Reveal as="li" key={s.name} delay={i * 90} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-auto">
                 <Link href={lp(locale, routes.post(s.caseStudy!))} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-bone">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-bone">
                     <Image
                       src={s.image!}
                       alt={`${s.name}, Navident patient from ${s.country}`}
                       fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                      sizes="(min-width: 1024px) 25vw, 80vw"
+                      className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                     />
+                    <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-petrol backdrop-blur">{s.treatment}</span>
                   </div>
-                  <div className="mt-4 flex items-start justify-between gap-4 border-t border-ink pt-4">
-                    <div>
-                      <p className="text-[1.375rem] font-light tracking-[-0.02em] text-ink">{s.name}</p>
-                      <p className={`${meta} mt-1 text-subtle`}>
-                        {s.treatment} · {s.country}
-                      </p>
-                    </div>
-                    <Icon name="arrowUpRight" className="mt-1 size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </div>
-                  <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">“{s.quote}”</p>
+                  <p className="mt-5 text-lg font-semibold text-ink">
+                    {s.name} <span className="font-normal text-muted">from {s.country}</span>
+                  </p>
+                  <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted">“{s.quote}”</p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-petrol">
+                    Read {s.name.split(" ")[0]}’s story <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </Link>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* 03 Why Navident */}
-      <section className="section-y">
-        <div className="container-x">
-          <SectionHeading index="03" eyebrow="Why Navident" title="One team, one standard, under one roof." />
-          <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <Reveal variant="image" className="relative aspect-[4/5] overflow-hidden bg-bone lg:col-span-3 lg:aspect-auto">
+      {/* Why Navident */}
+      <section className="px-3 sm:px-5">
+        <div className="overflow-hidden rounded-xl bg-bone">
+          <div className="grid lg:grid-cols-2">
+            <Reveal variant="image" className="relative min-h-80 lg:min-h-full">
               <Image
                 src="/images/clinic/lab-technician.jpg"
                 alt="Dental technician hand-finishing a crown and bridge under a magnifier"
                 fill
-                sizes="(min-width: 1024px) 25vw, 100vw"
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </Reveal>
-            <ol className="grid gap-x-8 sm:grid-cols-2 lg:col-span-9">
-              {reasons.map((r, i) => (
-                <Reveal as="li" key={r.title} delay={(i % 2) * 80} className="border-t border-ink py-8">
-                  <div className="flex gap-6">
-                    <span className={`${meta} pt-1.5 text-subtle`}>{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="text-[1.375rem] font-light tracking-[-0.02em] text-ink">{r.title}</h3>
-                      <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-muted">{r.text}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
+            <div className="p-8 sm:p-12 lg:p-16">
+              <SectionHeading eyebrow="Why Navident" title="One team, one standard, under one roof." size="md" />
+              <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+                {reasons.map((r, i) => (
+                  <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
+                    <h3 className="text-lg font-semibold text-petrol">{r.title}</h3>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{r.text}</p>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 04 Team */}
-      <section className="border-t border-line">
-        <Reveal variant="image" className="relative aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/8]">
-          <Image src="/images/team/clinical-team.jpg" alt="The Navident clinical team in the clinic hallway" fill sizes="100vw" className="object-cover object-[50%_35%]" />
-        </Reveal>
-        <div className="container-x section-y">
+      {/* Team */}
+      <section className="section-y">
+        <div className="container-x">
           <SectionHeading
-            index="04"
             eyebrow={home.team.eyebrow}
             title={home.team.title}
             text={home.team.text}
             action={
               <ButtonLink href={lp(locale, routes.doctors)} variant="outline" arrow>
-                Meet The Team
+                Meet the whole team
               </ButtonLink>
             }
           />
-          <div className="mt-16 grid gap-8 sm:grid-cols-3 lg:ml-[25%]">
-            {c.doctors.map((d, i) => (
-              <Reveal key={d.slug} delay={i * 80}>
-                <PersonCard person={d} href={lp(locale, routes.doctor(d.slug!))} />
-              </Reveal>
-            ))}
+          <div className="mt-14 grid gap-5 lg:grid-cols-12">
+            <Reveal variant="image" className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6 lg:aspect-auto">
+              <Image src="/images/team/clinical-team.jpg" alt="The Navident clinical team in the clinic hallway" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_30%]" />
+            </Reveal>
+            <div className="grid gap-5 sm:grid-cols-3 lg:col-span-6">
+              {c.doctors.map((d, i) => (
+                <Reveal key={d.slug} delay={i * 90}>
+                  <PersonCard person={d} href={lp(locale, routes.doctor(d.slug!))} />
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 05 Reviews */}
-      <section className="section-y bg-ink text-white">
-        <div className="container-x">
-          <SectionHeading
-            tone="light"
-            index="05"
-            eyebrow="Patient Reviews"
-            title="What our patients say on Google."
-            text="Verified reviews from international patients."
-            action={
-              <ButtonLink href={site.maps.place} variant="outline-light" arrow>
-                <span className="inline-flex items-center gap-2">
-                  <GoogleIcon className="size-4" /> All reviews
-                </span>
-              </ButtonLink>
-            }
-          />
-          <div className="mt-16 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-            {c.googleReviews.map((r, i) => (
-              <Reveal key={r.name} delay={i * 80}>
-                <TestimonialCard testimonial={r} tone="dark" />
-              </Reveal>
-            ))}
+      {/* Reviews */}
+      <section className="px-3 sm:px-5">
+        <div className="rounded-xl bg-petrol py-[clamp(4rem,8vw,7rem)]">
+          <div className="container-x">
+            <p className="eyebrow !text-adriatic">What our patients say on Google</p>
+            <div className="mt-8">
+              <ReviewCarousel reviews={c.googleReviews} allReviewsHref={site.maps.place} />
+            </div>
           </div>
-          <Reveal className="mt-14 border-t border-white/15 pt-6">
-            <Link href={lp(locale, routes.testimonials)} className={`${meta} text-white/70 hover:text-white`}>
-              Read detailed patient stories →
-            </Link>
-          </Reveal>
         </div>
       </section>
 
-      {/* 06 Journey */}
+      {/* Journey — a real sequence, so it is numbered */}
       <section className="section-y">
         <div className="container-x">
-          <SectionHeading index="06" eyebrow="How it works" title="Your treatment journey." text="A clear plan, a fixed price, and a team that coordinates every step." />
-          <ol className="mt-16 grid gap-x-8 sm:grid-cols-2 lg:ml-[25%] lg:grid-cols-4">
+          <SectionHeading eyebrow="How it works" title="Your treatment journey." text="A clear plan, a fixed price, and a team that coordinates every step." />
+          <ol className="relative mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <span aria-hidden="true" className="absolute top-6 right-[12%] left-[3rem] hidden h-px bg-line lg:block" />
             {journey.map((step, i) => (
-              <Reveal as="li" key={step.title} delay={i * 80} className="border-t border-ink py-6">
-                <span className={`${meta} text-subtle`}>Step {String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-[1.25rem] leading-snug font-light tracking-[-0.02em] text-ink">{step.title}</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{step.text}</p>
+              <Reveal as="li" key={step.title} delay={i * 110} className="relative">
+                <span className="relative z-10 flex size-12 items-center justify-center rounded-full bg-petrol text-base font-semibold text-white">{i + 1}</span>
+                <h3 className="mt-6 text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{step.text}</p>
               </Reveal>
             ))}
           </ol>
-          <Reveal className="mt-12 lg:ml-[25%]">
+          <Reveal className="mt-14">
             <ButtonLink href={contact} arrow>
               Start with a free consultation
             </ButtonLink>
@@ -300,39 +237,42 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* 07 Tirana */}
-      <section className="section-y border-t border-line bg-paper">
+      {/* Tirana */}
+      <section className="bg-paper section-y">
         <div className="container-x">
-          <SectionHeading index="07" eyebrow={home.tirana.eyebrow} title={home.tirana.title} text={home.tirana.text} />
-          <div className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading eyebrow={home.tirana.eyebrow} title={home.tirana.title} text={home.tirana.text} />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {home.tirana.items.map((item, i) => (
-              <Reveal key={item.title} delay={i * 80}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-bone">
-                  <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              <Reveal key={item.title} delay={i * 90} className="group">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-bone">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                  />
                 </div>
-                <h3 className="mt-5 border-t border-ink pt-4 text-[1.25rem] font-light tracking-[-0.02em] text-ink">{item.title}</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.text}</p>
+                <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.text}</p>
               </Reveal>
             ))}
           </div>
 
-          {/* Italy consultations */}
-          <Reveal className="mt-20 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12 lg:gap-8">
-            <p className="eyebrow lg:col-span-3">{home.italy.eyebrow}</p>
-            <div className="lg:col-span-5">
-              <h3 className="display-md text-ink">{home.italy.title}</h3>
-              <p className="mt-5 leading-relaxed text-muted">{home.italy.text}</p>
+          <Reveal className="mt-16 grid gap-8 rounded-xl bg-white p-8 shadow-soft sm:p-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">{home.italy.eyebrow}</p>
+              <h3 className="display-md mt-4 text-ink">{home.italy.title}</h3>
+              <p className="mt-5 max-w-xl leading-relaxed text-muted">{home.italy.text}</p>
+              <p className="mt-5 text-[0.9375rem] text-ink">
+                Recently in <strong className="font-semibold">{home.italy.stops.join(" and ")}</strong>. {home.italy.stopsNote}
+              </p>
             </div>
-            <div className="flex flex-col gap-6 lg:col-span-4">
-              <div>
-                <p className={`${meta} text-subtle`}>Recent stops</p>
-                <p className="mt-2 text-lg text-ink">{home.italy.stops.join(" · ")}</p>
-                <p className="mt-2 text-sm text-muted">{home.italy.stopsNote}</p>
-              </div>
-              <p className="text-sm text-muted">{home.italy.datesText}</p>
+            <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9">
+              <p className="text-[0.9375rem] text-muted">{home.italy.datesText}</p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href={contact} arrow>
-                  Request Visit Dates
+                  Request visit dates
                 </ButtonLink>
                 <ButtonLink href={whatsappHref(whatsappMessages.italyVisits)} variant="whatsapp" icon="whatsapp">
                   Ask on WhatsApp
@@ -343,23 +283,22 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* 08 Journal */}
+      {/* Journal */}
       <section className="section-y">
         <div className="container-x">
           <SectionHeading
-            index="08"
             eyebrow="Journal"
-            title="Insights & stories."
+            title="Guides for planning treatment in Albania."
             size="md"
             action={
               <ButtonLink href={lp(locale, routes.blog)} variant="outline" arrow>
-                All articles
+                Read the journal
               </ButtonLink>
             }
           />
-          <div className="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-3">
+          <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
             {latest.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 80}>
+              <Reveal key={p.slug} delay={i * 90}>
                 <PostCard post={p} href={lp(locale, routes.post(p.slug))} />
               </Reveal>
             ))}

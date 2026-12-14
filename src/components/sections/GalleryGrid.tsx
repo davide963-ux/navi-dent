@@ -60,7 +60,7 @@ export function GalleryGrid({ images, layout = "masonry", columns }: Props) {
             <button
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
-              className="group relative block w-full overflow-hidden bg-bone"
+              className="group relative block w-full overflow-hidden rounded-lg bg-bone"
               aria-label={`Enlarge image: ${img.alt}`}
             >
               <Image
@@ -73,7 +73,7 @@ export function GalleryGrid({ images, layout = "masonry", columns }: Props) {
                   layout === "grid" ? "aspect-[4/5] object-cover" : "h-auto"
                 }`}
               />
-              <span className="absolute inset-0 flex items-end justify-end bg-ink/0 p-3 transition-colors duration-500 group-hover:bg-ink/25">
+              <span className="absolute inset-0 flex items-end justify-end bg-petrol/0 p-3 transition-colors duration-500 group-hover:bg-petrol/25">
                 <span className="flex size-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Icon name="expand" className="size-4" />
                 </span>
@@ -97,7 +97,7 @@ export function GalleryGrid({ images, layout = "masonry", columns }: Props) {
           touchX.current = null;
         }}
         aria-label="Image viewer"
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 text-white backdrop:bg-ink/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-petrol/95 p-0 text-white backdrop:bg-petrol/80"
       >
         {current ? (
           <div className="flex h-full flex-col">

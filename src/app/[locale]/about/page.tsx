@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: Props) {
             ))}
             <ul className="flex flex-wrap gap-2 pt-2">
               {about.countries.map((c) => (
-                <li key={c} className="border border-line px-3 py-1.5 font-mono text-[0.6875rem] text-ink uppercase">
+                <li key={c} className="border border-line px-3 py-1.5 text-[0.6875rem] text-ink">
                   {c}
                 </li>
               ))}
@@ -86,7 +86,7 @@ export default async function AboutPage({ params }: Props) {
           <div className="lg:col-span-6 lg:col-start-7">
             <SectionHeading layout="stacked" eyebrow="In-house Laboratory" title="Every stage, under one roof" text={about.lab} />
             <Reveal delay={100} className="mt-10">
-              <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle uppercase">Materials & brands</p>
+              <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle">Materials & brands</p>
               <ul className="mt-4 grid grid-cols-3 gap-px overflow-hidden border border-line bg-line">
                 {about.brands.map((b) => (
                   <li key={b} className="bg-white px-4 py-6 text-center text-lg text-ink">
@@ -128,7 +128,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       {/* International patients */}
-      <section className="section-y bg-ink text-white">
+      <section className="section-y bg-petrol text-white">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading layout="stacked" tone="light" eyebrow="International Patients" title="Care designed around your trip" />

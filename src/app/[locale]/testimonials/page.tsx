@@ -51,7 +51,7 @@ export default async function TestimonialsPage({ params }: Props) {
       <section className="section-y">
         <div className="container-x">
           <Reveal className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow justify-center">{featured.treatment} · {featured.country}</p>
+            <p className="eyebrow justify-center">{featured.treatment}, {featured.country}</p>
             <blockquote className="mt-8">
               <p className="text-2xl leading-[1.5] text-ink md:text-[2rem]">“{featured.quote}”</p>
             </blockquote>
@@ -70,7 +70,7 @@ export default async function TestimonialsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-y bg-ink text-white">
+      <section className="section-y bg-petrol text-white">
         <div className="container-x">
           <SectionHeading tone="light" eyebrow="Google Reviews" title="What Our Patients Say on Google" text="Verified reviews from international patients" />
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

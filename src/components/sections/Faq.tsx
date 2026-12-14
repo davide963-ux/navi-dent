@@ -14,7 +14,7 @@ export function Faq({ items, withSchema = true }: { items: FaqItem[]; withSchema
   if (!items.length) return null;
   return (
     <>
-      <div className="divide-y divide-line border-y border-ink">
+      <div className="divide-y divide-line border-y border-line">
         {items.map((item) => (
           <details key={item.q} className="group">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
@@ -28,8 +28,8 @@ export function Faq({ items, withSchema = true }: { items: FaqItem[]; withSchema
             <div className="max-w-3xl pr-14 pb-7 text-[0.9375rem] leading-relaxed text-muted">
               <p>{item.a}</p>
               {item.sourceHref ? (
-                <Link href={item.sourceHref} className="mt-3 inline-block font-mono text-[0.6875rem] text-ink uppercase underline-offset-4 hover:underline">
-                  Source article →
+                <Link href={item.sourceHref} className="mt-3 inline-block text-[0.6875rem] text-ink underline-offset-4 hover:underline">
+                  Source article
                 </Link>
               ) : null}
             </div>

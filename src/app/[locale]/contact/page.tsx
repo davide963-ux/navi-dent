@@ -65,11 +65,11 @@ export default async function ContactPage({ params }: Props) {
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-5 py-5"
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center border border-line bg-white text-ink transition-colors group-hover:bg-ink group-hover:text-white">
+                      <span className="flex size-12 shrink-0 items-center justify-center border border-line bg-white text-ink transition-colors group-hover:bg-petrol group-hover:text-white">
                         {c.icon}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[0.6875rem] tracking-[0.18em] text-subtle uppercase">{c.label}</span>
+                        <span className="block text-[0.6875rem] tracking-[0.18em] text-subtle">{c.label}</span>
                         <span className="block truncate text-lg text-ink">{c.value}</span>
                       </span>
                       <span className="hidden text-xs text-subtle sm:block">{c.note}</span>
@@ -95,7 +95,7 @@ export default async function ContactPage({ params }: Props) {
             <div className="lg:col-span-5 lg:row-start-2">
               <Reveal delay={150} className="grid gap-8 sm:grid-cols-2">
                 <div>
-                  <h2 className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-subtle uppercase">
+                  <h2 className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-subtle">
                     <Icon name="pin" className="size-4" /> Address
                   </h2>
                   <address className="mt-3 text-[0.9375rem] leading-relaxed text-ink not-italic">
@@ -108,7 +108,7 @@ export default async function ContactPage({ params }: Props) {
                   </a>
                 </div>
                 <div>
-                  <h2 className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-subtle uppercase">
+                  <h2 className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-subtle">
                     <Icon name="clock" className="size-4" /> Working Hours
                   </h2>
                   <dl className="mt-3 space-y-1 text-[0.9375rem]">

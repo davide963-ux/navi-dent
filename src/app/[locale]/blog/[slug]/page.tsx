@@ -106,7 +106,7 @@ export default async function PostPage({ params }: Props) {
                   { name: post.title, href: lp(locale, routes.post(slug)) },
                 ]}
               />
-              <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-[0.18em] text-subtle uppercase">
+              <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-[0.18em] text-subtle">
                 <Link href={`${base}?category=${categoryId(post.category)}`} className="text-accent hover:text-ink">
                   {post.category}
                 </Link>
@@ -131,11 +131,11 @@ export default async function PostPage({ params }: Props) {
           <aside className="hidden lg:col-span-3 lg:block">
             {toc.length > 1 ? (
               <nav aria-label="Table of contents" className="sticky top-28">
-                <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle uppercase">In this article</p>
+                <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle">In this article</p>
                 <ol className="mt-4 space-y-1 border-l border-line">
                   {toc.map((h) => (
                     <li key={h.id}>
-                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-muted hover:border-ink hover:text-ink">
+                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-muted hover:border-line hover:text-ink">
                         {h.text}
                       </a>
                     </li>

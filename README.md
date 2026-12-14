@@ -71,13 +71,16 @@ Routes, `hreflang` alternates and the sitemap pick up the new locale automatical
 
 ## Design system
 
-The visual language is "Swiss clinical editorial".
+The visual language is "Porcelain & petrol". It is grounded in the clinic itself: porcelain and enamel surfaces, the petrol glass of its façade (the original brand `#0f4c5c`, deepened), and the Adriatic turquoise of its Tirana photography.
 
-- **Colours.** The palette is monochrome: ink `#0e1114`, paper `#f6f5f2`, bone `#eae8e2`, and warm hairlines `#dad7cf`. The original brand petrol `#0f4c5c` survives as `accent`, used sparingly (hovers, check marks).
-- **Type.** IBM Plex Sans (the original brand face) is used throughout, in light, tightly tracked display sizes (`display-*`). IBM Plex Mono is used for labels, indexes, prices and metadata (`eyebrow`).
-- **Layout.** A 12-column grid. `SectionHeading` puts a numbered label in a 3-column left rail; `layout="stacked"` is for narrow or nested columns. Sections are separated by hairline rules rather than coloured bands.
-- **Components.** Buttons are square and typographic. WhatsApp buttons are neutral, with the green on the glyph only. Portraits are greyscale and turn to colour on hover. The homepage treatments use an interactive index (`TreatmentIndex`).
-- **Motion.** `Reveal` uses IntersectionObserver for fades and image wipes. It is skipped without JS and under `prefers-reduced-motion`.
+- **Colours.**
+  - Petrol `#0c3b47` and `#072a33` for brand fields
+  - Porcelain `#f6f8f8` and mist `#e3ebec` for surfaces
+  - Graphite `#17262b` for text
+  - Adriatic `#1f7f8a` (text-safe) and `#3fa7b0` (decorative) for accents
+- **Type.** Instrument Sans only. Headlines use the semi-condensed width axis (`wdth` 82) at medium weight, in sentence case. Body text uses normal width. There are no all-caps or monospace labels.
+- **Shape.** Tiered radii: panels `rounded-xl`, media `rounded-lg`, buttons `rounded-sm`. Large panels are inset from the page edges, like the hero frame.
+- **Motion.** There is one orchestrated page-load moment in the hero (CSS in `globals.css`, section "Hero"): the frame opens, the headline lines rise, then the content fades in, with a scroll-linked drift where supported. Treatments are sticky cards that stack as you scroll (desktop only). Reviews change only on user action. Elsewhere there are light `Reveal` fades. Everything respects `prefers-reduced-motion`.
 
 ## Open items for the clinic
 

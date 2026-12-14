@@ -113,7 +113,7 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
                           >
                             <span className="text-sm">{child.label}</span>
                             {child.description ? (
-                              <span className="shrink-0 font-mono text-[0.6875rem] text-subtle uppercase group-hover:text-ink">{child.description}</span>
+                              <span className="shrink-0 text-[0.6875rem] text-subtle group-hover:text-ink">{child.description}</span>
                             ) : null}
                           </Link>
                         </li>
@@ -129,7 +129,7 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
         <div className="flex items-center gap-2">
           <a
             href={phoneHref}
-            className={`hidden items-center gap-2 px-3 font-mono text-[0.75rem] xl:inline-flex ${transparent ? "text-white/90 hover:text-white" : "text-muted hover:text-ink"}`}
+            className={`hidden items-center gap-2 px-3 text-[0.75rem] xl:inline-flex ${transparent ? "text-white/90 hover:text-white" : "text-muted hover:text-ink"}`}
           >
             <Icon name="phone" className="size-4" />
             {phoneDisplay}
@@ -174,7 +174,7 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
                         <li key={child.href + child.label}>
                           <Link href={child.href} className="flex items-baseline justify-between py-2.5 text-[0.95rem] text-muted hover:text-ink">
                             {child.label}
-                            {child.description?.startsWith("From") ? <span className="font-mono text-[0.6875rem] text-subtle uppercase">{child.description}</span> : null}
+                            {child.description?.startsWith("From") ? <span className="text-[0.6875rem] text-subtle">{child.description}</span> : null}
                           </Link>
                         </li>
                       ))}

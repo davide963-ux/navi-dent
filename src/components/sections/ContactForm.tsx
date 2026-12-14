@@ -14,9 +14,9 @@ interface Props {
 }
 
 const inputCls =
-  "peer w-full rounded-none border-0 border-b border-line bg-transparent px-0 pt-6 pb-2.5 text-base text-ink transition-colors placeholder:text-transparent focus:border-ink focus:ring-0 focus:outline-none aria-[invalid=true]:border-red-600";
+  "peer w-full rounded-none border-0 border-b border-line bg-transparent px-0 pt-6 pb-2.5 text-base text-ink transition-colors placeholder:text-transparent focus:border-line focus:ring-0 focus:outline-none aria-[invalid=true]:border-red-600";
 const labelCls =
-  "pointer-events-none absolute top-0 left-0 text-[0.6875rem] font-medium tracking-[0.16em] text-subtle uppercase transition-colors peer-focus:text-ink";
+  "pointer-events-none absolute top-0 left-0 text-[0.6875rem] font-medium tracking-[0.16em] text-subtle transition-colors peer-focus:text-ink";
 
 export function ContactForm({ whatsappNumber, email, privacyHref }: Props) {
   const id = useId();

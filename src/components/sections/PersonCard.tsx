@@ -7,30 +7,30 @@ export function PersonCard({ person, href, size = "lg", tone = "light" }: { pers
   const dark = tone === "dark";
   return (
     <article className="group relative">
-      <div className={`relative overflow-hidden bg-bone ${size === "lg" ? "aspect-[3/4]" : "aspect-[4/5]"}`}>
+      <div className={`relative overflow-hidden rounded-lg bg-bone ${size === "lg" ? "aspect-[3/4]" : "aspect-[4/5]"}`}>
         <Image
           src={person.image}
           alt={`${person.name}, ${person.role} at Navident Clinic`}
           fill
-          sizes={size === "lg" ? "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" : "(min-width: 1024px) 16vw, 45vw"}
-          className="object-cover object-top grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+          sizes={size === "lg" ? "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 100vw" : "(min-width: 1024px) 16vw, 45vw"}
+          className="object-cover object-top transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
         />
+        {href ? (
+          <span className="absolute right-3 bottom-3 flex size-10 translate-y-2 items-center justify-center rounded-full bg-white text-petrol opacity-0 shadow-soft transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <Icon name="arrowUpRight" className="size-4" />
+          </span>
+        ) : null}
       </div>
-      <div className={`mt-4 flex items-start justify-between gap-4 border-t pt-4 ${dark ? "border-white/20" : "border-ink"}`}>
-        <div>
-          <h3 className={`${size === "lg" ? "text-[1.375rem] font-light tracking-[-0.02em]" : "text-sm font-medium"} ${dark ? "text-white" : "text-ink"}`}>
-            {href ? (
-              <Link href={href} className="after:absolute after:inset-0 after:content-['']">
-                {person.name}
-              </Link>
-            ) : (
-              person.name
-            )}
-          </h3>
-          <p className={`mt-1 font-mono text-[0.6875rem] uppercase ${dark ? "text-white/50" : "text-subtle"}`}>{person.role}</p>
-        </div>
-        {href ? <Icon name="arrowUpRight" className={`mt-1 size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${dark ? "text-white" : "text-ink"}`} /> : null}
-      </div>
+      <h3 className={`mt-4 ${size === "lg" ? "text-lg font-semibold" : "text-[0.9375rem] font-semibold"} ${dark ? "text-white" : "text-ink"}`}>
+        {href ? (
+          <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+            {person.name}
+          </Link>
+        ) : (
+          person.name
+        )}
+      </h3>
+      <p className={`mt-0.5 text-sm ${dark ? "text-white/60" : "text-muted"}`}>{person.role}</p>
     </article>
   );
 }

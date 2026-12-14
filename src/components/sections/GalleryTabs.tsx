@@ -20,8 +20,8 @@ export function GalleryTabs({ categories }: { categories: GalleryCategory[] }) {
             aria-selected={active === t.id}
             aria-controls="gallery-panel"
             onClick={() => setActive(t.id)}
-            className={`shrink-0 border px-4 py-2 font-mono text-[0.6875rem] tracking-[0.06em] uppercase transition-colors ${
-              active === t.id ? "border-ink bg-ink text-white" : "border-line text-muted hover:border-ink hover:text-ink"
+            className={`shrink-0 border px-4 py-2 text-[0.6875rem] transition-colors ${
+              active === t.id ? "border-line bg-petrol text-white" : "border-line text-muted hover:border-line hover:text-ink"
             }`}
           >
             {t.label}

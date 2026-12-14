@@ -7,11 +7,14 @@
 export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
   const light = tone === "light";
   return (
-    <span className={`inline-flex items-baseline gap-3 leading-none ${light ? "text-white" : "text-ink"} ${className}`}>
-      <span className="text-[1.0625rem] font-medium tracking-[0.28em] uppercase">Navident</span>
-      <span className={`hidden font-mono text-[0.625rem] tracking-[0.08em] uppercase sm:inline ${light ? "text-white/50" : "text-subtle"}`}>
-        Tirana
+    <span className={`inline-flex flex-col leading-none ${className}`}>
+      <span
+        className={`text-[1.5rem] font-semibold tracking-[-0.03em] ${light ? "text-white" : "text-petrol"}`}
+        style={{ fontVariationSettings: '"wdth" 80' }}
+      >
+        Navident
       </span>
+      <span className={`mt-1 text-[0.6875rem] font-medium tracking-[0.01em] ${light ? "text-white/60" : "text-accent"}`}>Dental Clinic, Tirana</span>
     </span>
   );
 }

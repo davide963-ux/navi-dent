@@ -105,12 +105,12 @@ export default async function TreatmentPage({ params }: Props) {
               ]}
             />
             <Reveal className="mt-10">
-              <p className="eyebrow">Treatment · Tirana, Albania</p>
+              <p className="eyebrow">Dental treatment in Tirana</p>
               {/* Non-breaking hyphens keep names like "All-on-4" on one line. */}
               <h1 className="display-xl mt-6 text-balance text-ink">{t.name.replace(/-/g, "\u2011")}</h1>
               <p className="lead mt-7 max-w-xl text-pretty">{t.summary}</p>
               <p className="mt-8 flex items-baseline gap-3">
-                <span className="text-xs tracking-[0.18em] text-subtle uppercase">From</span>
+                <span className="text-xs tracking-[0.18em] text-subtle">From</span>
                 <span className="text-4xl text-ink">{formatEuro(t.startingPrice)}</span>
                 {t.priceUnit ? <span className="text-sm text-subtle">{t.priceUnit}</span> : null}
               </p>
@@ -135,19 +135,19 @@ export default async function TreatmentPage({ params }: Props) {
         <aside className="order-last lg:order-none lg:col-span-4">
           <div className="space-y-8 lg:sticky lg:top-28">
             <nav aria-label="On this page" className="hidden lg:block">
-              <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle uppercase">On this page</p>
+              <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-subtle">On this page</p>
               <ul className="mt-4 space-y-1 border-l border-line">
                 {toc.map((item) => (
                   <li key={item.id}>
-                    <a href={`#${item.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-ink hover:text-ink">
+                    <a href={`#${item.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-line hover:text-ink">
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
-            <div className="rounded-sm bg-ink p-8 text-white">
-              <p className="text-[0.6875rem] tracking-[0.2em] text-white/55 uppercase">Free consultation</p>
+            <div className="rounded-sm bg-petrol p-8 text-white">
+              <p className="text-[0.6875rem] tracking-[0.2em] text-white/55">Free consultation</p>
               <p className="mt-3 text-2xl leading-snug">Get your personalised {t.shortName} plan</p>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
                 Send us your photos or X-ray and receive a fixed, written quote before you travel.
@@ -179,7 +179,7 @@ export default async function TreatmentPage({ params }: Props) {
           ) : null}
 
           <SectionBlock id="benefits" eyebrow="Why choose it" title="Benefits">
-            <ul className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-8">
+            <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
               {t.benefits.map((b) => (
                 <li key={b} className="flex items-start gap-4 border-b border-line py-4">
                   <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent" />

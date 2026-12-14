@@ -36,7 +36,7 @@ export function PageHero({ eyebrow, title, lead, crumbs, image, actions, aside }
         </div>
       </div>
       {image ? (
-        <Reveal variant="image" className="relative aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/8]">
+        <Reveal variant="image" className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-bone md:aspect-[21/8]">
           <Image
             src={image.src}
             alt={image.alt}
