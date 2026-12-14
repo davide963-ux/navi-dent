@@ -10,23 +10,23 @@ interface Props {
 /** Persistent contact actions on small screens. */
 export function MobileContactBar({ phoneHref, whatsappHref, contactHref }: Props) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
-      <ul className="grid grid-cols-3 text-[0.6875rem] font-medium tracking-wide text-ink">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <ul className="grid grid-cols-3 divide-x divide-line font-mono text-[0.625rem] tracking-[0.06em] text-ink uppercase">
         <li>
           <a href={phoneHref} className="flex flex-col items-center gap-1 py-2.5">
-            <Icon name="phone" className="size-5 text-brand-800" />
+            <Icon name="phone" className="size-[1.125rem]" />
             Call
           </a>
         </li>
         <li>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 py-2.5">
-            <WhatsAppIcon className="size-5 text-whatsapp" />
+            <WhatsAppIcon className="size-[1.125rem] text-[#1ea952]" />
             WhatsApp
           </a>
         </li>
         <li>
-          <Link href={contactHref} className="flex flex-col items-center gap-1 bg-brand-800 py-2.5 text-white">
-            <Icon name="calendar" className="size-5" />
+          <Link href={contactHref} className="flex flex-col items-center gap-1 bg-ink py-2.5 text-white">
+            <Icon name="calendar" className="size-[1.125rem]" />
             Consultation
           </Link>
         </li>

@@ -71,10 +71,13 @@ Routes, `hreflang` alternates and the sitemap pick up the new locale automatical
 
 ## Design system
 
-- **Colours.** The brand colours come from the original CSS: primary `#0f4c5c` (`brand-800`), primary-light `#1a6b7d` (`brand-700`) and accent `#e0f2f1` (`brand-100`). They are extended into a full scale, with warm ivory and sand surfaces.
-- **Type.** IBM Plex Sans is the original brand face. Newsreader is the editorial display serif. The fluid `display-*` utilities set the heading sizes.
-- **Shapes.** Corners are sharp to slightly rounded (2–8px) and buttons are pill-shaped. Shadows are subtle and borders are hairline.
-- **Motion.** `Reveal` uses IntersectionObserver for fades and image reveals. It is skipped without JS and under `prefers-reduced-motion`.
+The visual language is "Swiss clinical editorial".
+
+- **Colours.** The palette is monochrome: ink `#0e1114`, paper `#f6f5f2`, bone `#eae8e2`, and warm hairlines `#dad7cf`. The original brand petrol `#0f4c5c` survives as `accent`, used sparingly (hovers, check marks).
+- **Type.** IBM Plex Sans (the original brand face) is used throughout, in light, tightly tracked display sizes (`display-*`). IBM Plex Mono is used for labels, indexes, prices and metadata (`eyebrow`).
+- **Layout.** A 12-column grid. `SectionHeading` puts a numbered label in a 3-column left rail; `layout="stacked"` is for narrow or nested columns. Sections are separated by hairline rules rather than coloured bands.
+- **Components.** Buttons are square and typographic. WhatsApp buttons are neutral, with the green on the glyph only. Portraits are greyscale and turn to colour on hover. The homepage treatments use an interactive index (`TreatmentIndex`).
+- **Motion.** `Reveal` uses IntersectionObserver for fades and image wipes. It is skipped without JS and under `prefers-reduced-motion`.
 
 ## Open items for the clinic
 

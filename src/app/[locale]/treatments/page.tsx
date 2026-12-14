@@ -34,11 +34,7 @@ export default async function TreatmentsPage({ params }: Props) {
     <>
       <PageHero
         eyebrow="Treatments"
-        title={
-          <>
-            Our <em className="text-brand-700">Treatments</em>
-          </>
-        }
+        title="Treatments & prices"
         lead="Comprehensive dental solutions with transparent pricing. Every treatment is planned in advance and quoted in writing — in EUR, before you travel."
         crumbs={[
           { name: "Home", href: lp(locale) },
@@ -61,7 +57,7 @@ export default async function TreatmentsPage({ params }: Props) {
               <li key={t.slug} className={`border-line py-6 ${i % 2 ? "border-l pl-5" : "pr-5"} md:border-l md:px-5 md:first:border-l-0 md:first:pl-0 ${i > 1 ? "border-t md:border-t-0" : ""} ${i > 2 ? "md:border-t lg:border-t-0" : ""}`}>
                 <a href={`#${t.slug}`} className="group block">
                   <span className="block text-xs text-subtle">{t.shortName}</span>
-                  <span className="mt-1 block font-display text-xl text-brand-800 group-hover:text-brand-700">
+                  <span className="mt-1 block text-xl text-ink group-hover:text-accent">
                     From {formatEuro(t.startingPrice)}
                   </span>
                 </a>
@@ -78,6 +74,7 @@ export default async function TreatmentsPage({ params }: Props) {
               <div id={t.slug}>
                 <TreatmentCard
                   treatment={t}
+                  index={i}
                   priority={i < 3}
                   href={lp(locale, routes.treatment(t.slug))}
                   contactHref={`${contact}?treatment=${t.slug}`}
@@ -88,11 +85,11 @@ export default async function TreatmentsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="border-t border-line bg-ivory">
+      <section className="border-t border-line bg-paper">
         <div className="container-x grid gap-10 py-16 md:grid-cols-3">
           {pages.journey.slice(0, 3).map((s, i) => (
             <Reveal key={s.title} delay={i * 100}>
-              <p className="font-display text-sm text-brand-700">0{i + 1}</p>
+              <p className="text-sm text-accent">0{i + 1}</p>
               <h2 className="display-sm mt-3 text-ink">{s.title}</h2>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{s.text}</p>
             </Reveal>

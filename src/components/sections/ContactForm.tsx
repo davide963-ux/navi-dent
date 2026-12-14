@@ -14,9 +14,9 @@ interface Props {
 }
 
 const inputCls =
-  "peer w-full rounded-none border-0 border-b border-line bg-transparent px-0 pt-6 pb-2.5 text-base text-ink transition-colors placeholder:text-transparent focus:border-brand-800 focus:ring-0 focus:outline-none aria-[invalid=true]:border-red-600";
+  "peer w-full rounded-none border-0 border-b border-line bg-transparent px-0 pt-6 pb-2.5 text-base text-ink transition-colors placeholder:text-transparent focus:border-ink focus:ring-0 focus:outline-none aria-[invalid=true]:border-red-600";
 const labelCls =
-  "pointer-events-none absolute top-0 left-0 text-[0.6875rem] font-medium tracking-[0.16em] text-subtle uppercase transition-colors peer-focus:text-brand-800";
+  "pointer-events-none absolute top-0 left-0 text-[0.6875rem] font-medium tracking-[0.16em] text-subtle uppercase transition-colors peer-focus:text-ink";
 
 export function ContactForm({ whatsappNumber, email, privacyHref }: Props) {
   const id = useId();
@@ -82,7 +82,7 @@ export function ContactForm({ whatsappNumber, email, privacyHref }: Props) {
   if (status === "success") {
     return (
       <div role="status" className="flex flex-col items-start gap-6 py-10">
-        <span className="flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand-800">
+        <span className="flex size-14 items-center justify-center rounded-full bg-bone text-ink">
           <Icon name="check" className="size-7" />
         </span>
         <h3 className="display-md text-ink">Thank you — we have received your request.</h3>
@@ -167,11 +167,11 @@ export function ContactForm({ whatsappNumber, email, privacyHref }: Props) {
           <input
             {...field("consent")}
             type="checkbox"
-            className="mt-0.5 size-4 shrink-0 rounded-xs border-line accent-brand-800"
+            className="mt-0.5 size-4 shrink-0 border-line accent-ink"
           />
           <span>
             I agree that Navident may contact me about my enquiry, as described in the{" "}
-            <Link href={privacyHref} className="text-brand-800 underline underline-offset-2">
+            <Link href={privacyHref} className="text-ink underline underline-offset-2">
               privacy policy
             </Link>
             .
@@ -189,7 +189,7 @@ export function ContactForm({ whatsappNumber, email, privacyHref }: Props) {
       </div>
 
       {fallback ? (
-        <div role="alert" className="rounded-sm border border-brand-800/20 bg-brand-50 p-6 sm:col-span-2">
+        <div role="alert" className="rounded-sm border border-line bg-bone p-6 sm:col-span-2">
           <p className="text-sm font-medium text-ink">
             {status === "unavailable"
               ? "Online form submission is not active yet. Your message has not been sent."

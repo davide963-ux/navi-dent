@@ -39,7 +39,7 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-ivory pt-28 lg:pt-36">
+      <section className="bg-paper pt-28 lg:pt-36">
         <div className="container-x pb-20 lg:pb-28">
           <Breadcrumbs
             items={[
@@ -65,7 +65,7 @@ export default async function ContactPage({ params }: Props) {
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-5 py-5"
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-brand-800 transition-colors group-hover:bg-brand-800 group-hover:text-white">
+                      <span className="flex size-12 shrink-0 items-center justify-center border border-line bg-white text-ink transition-colors group-hover:bg-ink group-hover:text-white">
                         {c.icon}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -73,7 +73,7 @@ export default async function ContactPage({ params }: Props) {
                         <span className="block truncate text-lg text-ink">{c.value}</span>
                       </span>
                       <span className="hidden text-xs text-subtle sm:block">{c.note}</span>
-                      <Icon name="arrowUpRight" className="size-4 text-brand-800 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <Icon name="arrowUpRight" className="size-4 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </a>
                   </li>
                 ))}
@@ -103,7 +103,7 @@ export default async function ContactPage({ params }: Props) {
                     <br />
                     {site.address.city}, {site.address.country}
                   </address>
-                  <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-brand-800 underline-offset-4 hover:underline">
+                  <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-ink underline-offset-4 hover:underline">
                     Get directions
                   </a>
                 </div>
@@ -130,7 +130,7 @@ export default async function ContactPage({ params }: Props) {
         <h2 id="map-heading" className="sr-only">
           Find Us
         </h2>
-        <div className="relative h-[60vh] min-h-[420px] w-full bg-sand">
+        <div className="relative h-[60vh] min-h-[420px] w-full bg-bone">
           <iframe
             src={site.maps.embed}
             title="Map showing Navident Clinic, Rruga Don Bosco, Tirana"
@@ -140,8 +140,8 @@ export default async function ContactPage({ params }: Props) {
             allowFullScreen
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 md:p-10">
-            <div className="container-x pointer-events-auto max-w-sm rounded-sm bg-white p-6 shadow-lift md:ml-[max(1.25rem,calc((100vw-1320px)/2+3rem))] md:mr-auto">
-              <p className="font-display text-xl text-ink">Navident Clinic</p>
+            <div className="container-x pointer-events-auto max-w-sm bg-white p-6 shadow-lift md:ml-[max(1.25rem,calc((100vw-1320px)/2+3rem))] md:mr-auto">
+              <p className="text-xl text-ink">Navident Clinic</p>
               <p className="mt-1 text-sm text-muted">{site.address.full}</p>
               <a href={site.maps.place} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 min-h-11 w-full">
                 Open in Google Maps

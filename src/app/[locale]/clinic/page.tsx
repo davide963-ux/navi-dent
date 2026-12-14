@@ -47,7 +47,7 @@ export default async function ClinicPage({ params }: Props) {
       />
 
       {clinicGallery.map((cat, i) => (
-        <section key={cat.id} id={cat.id} className={`section-y scroll-mt-20 ${i % 2 ? "bg-ivory" : ""}`}>
+        <section key={cat.id} id={cat.id} className={`section-y scroll-mt-20 ${i % 2 ? "bg-paper" : ""}`}>
           <div className="container-x">
             <SectionHeading size="md" eyebrow={`0${i + 1}`} title={cat.label} text={cat.description} />
             <div className="mt-12">

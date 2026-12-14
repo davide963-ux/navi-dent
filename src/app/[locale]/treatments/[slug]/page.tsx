@@ -94,7 +94,7 @@ export default async function TreatmentPage({ params }: Props) {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-ivory pt-28 lg:pt-32">
+      <section className="relative bg-paper pt-28 lg:pt-32">
         <div className="container-x grid gap-12 pb-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pb-24">
           <div className="lg:col-span-6">
             <Breadcrumbs
@@ -111,7 +111,7 @@ export default async function TreatmentPage({ params }: Props) {
               <p className="lead mt-7 max-w-xl text-pretty">{t.summary}</p>
               <p className="mt-8 flex items-baseline gap-3">
                 <span className="text-xs tracking-[0.18em] text-subtle uppercase">From</span>
-                <span className="font-display text-4xl text-brand-800">{formatEuro(t.startingPrice)}</span>
+                <span className="text-4xl text-ink">{formatEuro(t.startingPrice)}</span>
                 {t.priceUnit ? <span className="text-sm text-subtle">{t.priceUnit}</span> : null}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -124,7 +124,7 @@ export default async function TreatmentPage({ params }: Props) {
               </div>
             </Reveal>
           </div>
-          <Reveal variant="image" delay={150} className="relative aspect-[4/5] overflow-hidden rounded-sm lg:col-span-6 lg:aspect-[5/6]">
+          <Reveal variant="image" delay={150} className="relative aspect-[4/5] overflow-hidden lg:col-span-6 lg:aspect-[5/6]">
             <Image src={t.image} alt={t.imageAlt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </Reveal>
         </div>
@@ -139,16 +139,16 @@ export default async function TreatmentPage({ params }: Props) {
               <ul className="mt-4 space-y-1 border-l border-line">
                 {toc.map((item) => (
                   <li key={item.id}>
-                    <a href={`#${item.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand-800 hover:text-brand-800">
+                    <a href={`#${item.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-ink hover:text-ink">
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
-            <div className="rounded-sm bg-brand-900 p-8 text-white">
-              <p className="text-[0.6875rem] tracking-[0.2em] text-brand-300 uppercase">Free consultation</p>
-              <p className="mt-3 font-display text-2xl leading-snug">Get your personalised {t.shortName} plan</p>
+            <div className="rounded-sm bg-ink p-8 text-white">
+              <p className="text-[0.6875rem] tracking-[0.2em] text-white/55 uppercase">Free consultation</p>
+              <p className="mt-3 text-2xl leading-snug">Get your personalised {t.shortName} plan</p>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
                 Send us your photos or X-ray and receive a fixed, written quote before you travel.
               </p>
@@ -156,7 +156,7 @@ export default async function TreatmentPage({ params }: Props) {
                 <ButtonLink href={contact} variant="light" arrow>
                   Request a Quote
                 </ButtonLink>
-                <ButtonLink href={wa} variant="whatsapp" icon="whatsapp">
+                <ButtonLink href={wa} variant="outline-light" icon="whatsapp">
                   WhatsApp
                 </ButtonLink>
               </div>
@@ -179,12 +179,10 @@ export default async function TreatmentPage({ params }: Props) {
           ) : null}
 
           <SectionBlock id="benefits" eyebrow="Why choose it" title="Benefits">
-            <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+            <ul className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-8">
               {t.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-4 bg-white p-5">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-800">
-                    <Icon name="check" className="size-3.5" />
-                  </span>
+                <li key={b} className="flex items-start gap-4 border-b border-line py-4">
+                  <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent" />
                   <span className="text-[0.9375rem] text-ink">{b}</span>
                 </li>
               ))}
@@ -197,7 +195,7 @@ export default async function TreatmentPage({ params }: Props) {
                 {t.steps.map((s, i) => (
                   <li key={s.title} className="relative grid grid-cols-[3rem_1fr] gap-5 pb-10 last:pb-0">
                     {i < t.steps!.length - 1 ? <span aria-hidden="true" className="absolute top-12 bottom-0 left-6 w-px bg-line" /> : null}
-                    <span className="flex size-12 items-center justify-center rounded-full border border-brand-800/20 bg-white font-display text-lg text-brand-800">
+                    <span className="flex size-12 items-center justify-center border border-line bg-white text-lg text-ink">
                       {i + 1}
                     </span>
                     <div className="pt-2.5">
@@ -252,7 +250,7 @@ export default async function TreatmentPage({ params }: Props) {
       </div>
 
       {related.length ? (
-        <section className="section-y border-t border-line bg-ivory">
+        <section className="section-y border-t border-line bg-paper">
           <div className="container-x">
             <SectionHeading
               size="md"
@@ -282,7 +280,7 @@ export default async function TreatmentPage({ params }: Props) {
             ))}
           </div>
           <p className="mt-12 text-center">
-            <Link href={lp(locale, routes.treatments)} className="link-underline text-sm font-medium text-brand-800">
+            <Link href={lp(locale, routes.treatments)} className="link-underline text-sm font-medium text-ink">
               View all treatments
             </Link>
           </p>

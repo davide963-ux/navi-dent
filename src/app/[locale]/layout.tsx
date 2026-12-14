@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "../globals.css";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
@@ -15,16 +15,15 @@ import { JsonLd } from "@/components/JsonLd";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
   variable: "--font-plex",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f4c5c",
+  themeColor: "#0e1114",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,7 +56,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const wa = whatsappHref(whatsappMessages.general);
 
   return (
-    <html lang={locale} className={`${plex.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables reveal animations only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -65,7 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="flex min-h-dvh flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-brand-800 focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-white"
         >
           {t.nav.skip}
         </a>

@@ -47,7 +47,7 @@ export default async function DoctorPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-ivory pt-28 lg:pt-32">
+      <section className="bg-paper pt-28 lg:pt-32">
         <div className="container-x pb-16 lg:pb-24">
           <Breadcrumbs
             items={[
@@ -57,7 +57,7 @@ export default async function DoctorPage({ params }: Props) {
             ]}
           />
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-20">
-            <Reveal variant="image" className="relative aspect-[3/4] overflow-hidden rounded-sm lg:col-span-5">
+            <Reveal variant="image" className="relative aspect-[3/4] overflow-hidden lg:col-span-5">
               <Image src={d.image} alt={`${d.name}, ${d.role} at Navident Clinic`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-top" />
             </Reveal>
             <div className="lg:col-span-7">
@@ -68,14 +68,14 @@ export default async function DoctorPage({ params }: Props) {
                   <ul className="mt-8 flex flex-wrap gap-2">
                     {d.specialisations.map((s) => (
                       <li key={s.href}>
-                        <Link href={lp(locale, s.href)} className="inline-block rounded-full border border-brand-800/20 bg-white px-4 py-1.5 text-sm text-brand-900 hover:border-brand-800">
+                        <Link href={lp(locale, s.href)} className="inline-block border border-line px-3 py-1.5 font-mono text-[0.6875rem] text-ink uppercase hover:border-ink">
                           {s.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 ) : d.focus ? (
-                  <p className="mt-6 text-sm tracking-wide text-brand-700">{d.focus.join(" · ")}</p>
+                  <p className="mt-6 text-sm tracking-wide text-accent">{d.focus.join(" · ")}</p>
                 ) : null}
               </Reveal>
 

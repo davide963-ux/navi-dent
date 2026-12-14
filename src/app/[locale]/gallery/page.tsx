@@ -30,11 +30,7 @@ export default async function GalleryPage({ params }: Props) {
     <>
       <PageHero
         eyebrow="Patient Results"
-        title={
-          <>
-            Real patients. <em className="text-brand-700">Real smiles.</em>
-          </>
-        }
+        title="Real patients. Real smiles."
         lead="Real transformations from our patients — the people behind the smiles, photographed at our clinic in Tirana."
         crumbs={[
           { name: "Home", href: lp(locale) },

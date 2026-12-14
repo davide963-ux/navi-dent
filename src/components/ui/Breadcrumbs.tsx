@@ -23,7 +23,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: Crumb[]; tone?: "
                   </span>
                 ) : (
                   <>
-                    <Link href={item.href} className={light ? "hover:text-white" : "hover:text-brand-800"}>
+                    <Link href={item.href} className={light ? "hover:text-white" : "hover:text-ink"}>
                       {item.name}
                     </Link>
                     <span aria-hidden="true">/</span>

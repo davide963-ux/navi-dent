@@ -43,8 +43,8 @@ export function BlogIndex({ posts, categories, postHrefBase }: Props) {
               type="button"
               aria-pressed={active === t.id}
               onClick={() => select(t.id)}
-              className={`shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors ${
-                active === t.id ? "border-brand-800 bg-brand-800 text-white" : "border-line text-muted hover:border-brand-800 hover:text-brand-800"
+              className={`shrink-0 border px-4 py-2 font-mono text-[0.6875rem] tracking-[0.06em] uppercase transition-colors ${
+                active === t.id ? "border-ink bg-ink text-white" : "border-line text-muted hover:border-ink hover:text-ink"
               }`}
             >
               {t.label} <span className="ml-1 text-xs opacity-60">{count}</span>

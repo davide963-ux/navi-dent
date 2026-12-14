@@ -13,35 +13,41 @@ interface Props {
   aside?: ReactNode;
 }
 
-/** Inner-page hero: editorial split layout with optional image. */
+/** Inner-page hero: oversized title on the grid, optional full-bleed image band below. */
 export function PageHero({ eyebrow, title, lead, crumbs, image, actions, aside }: Props) {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-28 lg:pt-36">
-      <div className={`container-x grid gap-12 pb-16 lg:pb-24 ${image ? "lg:grid-cols-12 lg:items-end" : ""}`}>
-        <div className={image ? "lg:col-span-7" : "max-w-4xl"}>
+    <section className="bg-white pt-28 lg:pt-36">
+      <div className="container-x">
+        <div className="flex items-center justify-between gap-6 border-b border-line pb-5">
           <Breadcrumbs items={crumbs} />
-          <Reveal className="mt-10">
-            {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-            <h1 className="display-xl mt-6 text-balance text-ink">{title}</h1>
-            {lead ? <div className="lead mt-8 max-w-2xl text-pretty">{lead}</div> : null}
-            {actions ? <div className="mt-10 flex flex-wrap gap-3">{actions}</div> : null}
-            {aside}
-          </Reveal>
+          {eyebrow ? <p className="eyebrow hidden sm:block">{eyebrow}</p> : null}
         </div>
-        {image ? (
-          <Reveal variant="image" delay={150} className="relative aspect-[4/5] overflow-hidden rounded-sm lg:col-span-5 lg:aspect-[4/5]">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: image.position ?? "center" }}
-            />
+        <div className="grid gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <Reveal className="lg:col-span-8">
+            <h1 className="display-xl text-balance text-ink">{title}</h1>
           </Reveal>
-        ) : null}
+          {lead || actions || aside ? (
+            <Reveal delay={120} className="flex flex-col justify-end gap-8 lg:col-span-4">
+              {lead ? <div className="lead text-pretty">{lead}</div> : null}
+              {actions ? <div className="flex flex-wrap gap-3">{actions}</div> : null}
+              {aside}
+            </Reveal>
+          ) : null}
+        </div>
       </div>
+      {image ? (
+        <Reveal variant="image" className="relative aspect-[16/10] w-full overflow-hidden bg-bone md:aspect-[21/8]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: image.position ?? "center" }}
+          />
+        </Reveal>
+      ) : null}
     </section>
   );
 }

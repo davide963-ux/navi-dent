@@ -53,7 +53,7 @@ export default async function DoctorsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-y bg-ivory">
+      <section className="section-y bg-paper">
         <div className="container-x">
           <SectionHeading eyebrow="Patient Care & Laboratory" title="Our Staff" text={pages.home.team.subText} />
           <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-6">

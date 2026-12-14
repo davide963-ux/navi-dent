@@ -96,7 +96,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="bg-ivory pt-28 lg:pt-36">
+        <header className="bg-paper pt-28 lg:pt-36">
           <div className="container-x">
             <div className="mx-auto max-w-4xl pb-14">
               <Breadcrumbs
@@ -107,7 +107,7 @@ export default async function PostPage({ params }: Props) {
                 ]}
               />
               <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-[0.18em] text-subtle uppercase">
-                <Link href={`${base}?category=${categoryId(post.category)}`} className="text-brand-700 hover:text-brand-900">
+                <Link href={`${base}?category=${categoryId(post.category)}`} className="text-accent hover:text-ink">
                   {post.category}
                 </Link>
                 <span aria-hidden="true">·</span>
@@ -121,7 +121,7 @@ export default async function PostPage({ params }: Props) {
             </div>
           </div>
           <div className="container-x">
-            <div className="relative mx-auto aspect-[16/9] max-w-6xl overflow-hidden rounded-sm md:aspect-[21/9]">
+            <div className="relative mx-auto aspect-[16/9] max-w-6xl overflow-hidden md:aspect-[21/9]">
               <Image src={post.image} alt="" fill priority sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
             </div>
           </div>
@@ -135,7 +135,7 @@ export default async function PostPage({ params }: Props) {
                 <ol className="mt-4 space-y-1 border-l border-line">
                   {toc.map((h) => (
                     <li key={h.id}>
-                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-muted hover:border-brand-800 hover:text-brand-800">
+                      <a href={`#${h.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm leading-snug text-muted hover:border-ink hover:text-ink">
                         {h.text}
                       </a>
                     </li>
@@ -153,7 +153,7 @@ export default async function PostPage({ params }: Props) {
 
           <aside className="lg:col-span-3">
             <div className="rounded-sm border border-line p-6 lg:sticky lg:top-28">
-              <p className="font-display text-lg leading-snug text-ink">Questions about your case?</p>
+              <p className="text-lg leading-snug text-ink">Questions about your case?</p>
               <p className="mt-2 text-sm text-muted">Get a free consultation and written quote.</p>
               <div className="mt-5 grid gap-2">
                 <ButtonLink href={lp(locale, routes.contact)} className="min-h-11 !px-4">
@@ -169,7 +169,7 @@ export default async function PostPage({ params }: Props) {
       </article>
 
       {related.length ? (
-        <section className="section-y border-t border-line bg-ivory">
+        <section className="section-y border-t border-line bg-paper">
           <div className="container-x">
             <h2 className="display-md text-ink">More in {post.category}</h2>
             <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">

@@ -62,16 +62,16 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
-        transparent ? "bg-transparent text-white" : "bg-white/95 text-ink shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
+        transparent ? "border-b border-white/15 bg-transparent text-white" : "border-b border-line bg-white text-ink"
       }`}
     >
-      <div className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
+      <div className="container-x flex h-[4.25rem] items-center justify-between gap-6 lg:h-[4.75rem]">
         <Link href={homeHref} aria-label="Navident Clinic — home" className="relative z-10 shrink-0">
           <Logo tone={transparent ? "light" : "dark"} />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li
                 key={item.href}
@@ -82,17 +82,17 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center gap-1 rounded-full px-4 py-2 text-[0.8125rem] font-medium tracking-wide transition-colors ${
-                    transparent ? "hover:bg-white/10" : "hover:bg-brand-50 hover:text-brand-800"
-                  } ${isActive(item.href) ? (transparent ? "bg-white/10" : "text-brand-800") : ""}`}
+                  className={`relative flex items-center gap-1.5 py-2 text-[0.8125rem] transition-opacity after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                    isActive(item.href) ? "after:scale-x-100" : transparent ? "opacity-85 hover:opacity-100" : "text-muted hover:text-ink"
+                  }`}
                   onFocus={() => item.children && setOpenDropdown(item.label)}
                 >
                   {item.label}
-                  {item.children ? <Icon name="chevronDown" className="size-3.5 opacity-60" /> : null}
+                  {item.children ? <Icon name="chevronDown" className="size-3 opacity-50" /> : null}
                 </Link>
                 {item.children ? (
                   <div
-                    className={`absolute top-full left-1/2 pt-3 transition-all duration-300 ${
+                    className={`absolute top-full left-1/2 pt-5 transition-all duration-300 ${
                       openDropdown === item.label ? "visible -translate-x-1/2 opacity-100" : "invisible -translate-x-1/2 translate-y-1 opacity-0"
                     }`}
                     onBlur={(e) => {
@@ -100,22 +100,21 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
                     }}
                   >
                     <ul
-                      className={`overflow-hidden rounded-sm border border-line bg-white p-2 text-ink shadow-lift ${
-                        item.children.length > 4 ? "grid w-[34rem] grid-cols-2" : "w-72"
-                      }`}
+                      className={`overflow-hidden border border-line bg-white text-ink shadow-lift ${
+                        item.children.length > 4 ? "w-[26rem]" : "w-72"
+                      } divide-y divide-line`}
                     >
                       {item.children.map((child) => (
                         <li key={child.href + child.label}>
                           <Link
                             href={child.href}
-                            className="group block rounded-xs px-4 py-3 transition-colors hover:bg-ivory"
+                            className="group flex items-baseline justify-between gap-6 px-5 py-3.5 transition-colors hover:bg-paper"
                             aria-current={pathname === child.href ? "page" : undefined}
                           >
-                            <span className="flex items-center justify-between text-sm font-medium group-hover:text-brand-800">
-                              {child.label}
-                              <Icon name="arrow" className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                            </span>
-                            {child.description ? <span className="mt-0.5 block text-xs text-subtle">{child.description}</span> : null}
+                            <span className="text-sm">{child.label}</span>
+                            {child.description ? (
+                              <span className="shrink-0 font-mono text-[0.6875rem] text-subtle uppercase group-hover:text-ink">{child.description}</span>
+                            ) : null}
                           </Link>
                         </li>
                       ))}
@@ -130,18 +129,18 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
         <div className="flex items-center gap-2">
           <a
             href={phoneHref}
-            className={`hidden items-center gap-2 px-3 text-[0.8125rem] font-medium xl:inline-flex ${transparent ? "text-white/90 hover:text-white" : "text-muted hover:text-brand-800"}`}
+            className={`hidden items-center gap-2 px-3 font-mono text-[0.75rem] xl:inline-flex ${transparent ? "text-white/90 hover:text-white" : "text-muted hover:text-ink"}`}
           >
             <Icon name="phone" className="size-4" />
             {phoneDisplay}
           </a>
-          <Link href={contactHref} className={`btn hidden min-h-11 sm:inline-flex ${transparent ? "btn-light" : "btn-primary"}`}>
+          <Link href={contactHref} className={`btn hidden min-h-10 px-5 text-[0.8125rem] sm:inline-flex ${transparent ? "btn-light" : "btn-primary"}`}>
             {labels.consultation}
           </Link>
           <button
             ref={menuButton}
             type="button"
-            className="relative z-10 -mr-2 inline-flex size-11 items-center justify-center rounded-full lg:hidden"
+            className="relative z-10 -mr-2 inline-flex size-11 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? labels.close : labels.menu}
@@ -155,7 +154,7 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto bg-white text-ink transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-x-0 top-[4.25rem] bottom-0 overflow-y-auto bg-white text-ink transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         hidden={!open}
@@ -166,23 +165,23 @@ export function Header({ nav, homeHref, contactHref, phoneHref, phoneDisplay, wh
               <li key={item.href}>
                 {item.children ? (
                   <details className="group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-display text-2xl [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-2xl font-light tracking-tight [&::-webkit-details-marker]:hidden">
                       {item.label}
-                      <Icon name="plus" className="size-5 text-brand-700 transition-transform group-open:rotate-45" />
+                      <Icon name="plus" className="size-5 transition-transform group-open:rotate-45" />
                     </summary>
                     <ul className="pb-4">
                       {item.children.map((child) => (
                         <li key={child.href + child.label}>
-                          <Link href={child.href} className="flex items-baseline justify-between py-2.5 text-[0.95rem] text-muted hover:text-brand-800">
+                          <Link href={child.href} className="flex items-baseline justify-between py-2.5 text-[0.95rem] text-muted hover:text-ink">
                             {child.label}
-                            {child.description?.startsWith("From") ? <span className="text-xs text-subtle">{child.description}</span> : null}
+                            {child.description?.startsWith("From") ? <span className="font-mono text-[0.6875rem] text-subtle uppercase">{child.description}</span> : null}
                           </Link>
                         </li>
                       ))}
                     </ul>
                   </details>
                 ) : (
-                  <Link href={item.href} className="block py-4 font-display text-2xl">
+                  <Link href={item.href} className="block py-4 text-2xl font-light tracking-tight">
                     {item.label}
                   </Link>
                 )}

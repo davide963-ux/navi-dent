@@ -5,7 +5,7 @@ import { lp, routes } from "@/lib/routes";
 export default function NotFound() {
   const locale = defaultLocale;
   return (
-    <section className="flex min-h-[80vh] items-center bg-ivory pt-24">
+    <section className="flex min-h-[80vh] items-center bg-paper pt-24">
       <div className="container-x max-w-3xl">
         <p className="eyebrow">Error 404</p>
         <h1 className="display-xl mt-6 text-ink">This page could not be found.</h1>
