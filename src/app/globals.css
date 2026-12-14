@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Brand colours extracted from navidentclinic.com CSS:
+   --color-primary #0f4c5c · --color-primary-light #1a6b7d · --color-accent #e0f2f1
+   Neutrals follow the original slate scale; ivory/sand are new warm surfaces.
+------------------------------------------------------------------- */
+@theme {
+  --color-brand-950: #05262e;
+  --color-brand-900: #093a46;
+  --color-brand-800: #0f4c5c; /* original primary */
+  --color-brand-700: #1a6b7d; /* original primary-light */
+  --color-brand-500: #4b95a3;
+  --color-brand-300: #9ccbcf;
+  --color-brand-100: #e0f2f1; /* original accent */
+  --color-brand-50: #f1f8f7;
+
+  --color-ivory: #f8f6f2;
+  --color-sand: #e9e4da;
+  --color-ink: #0f172b;
+  --color-muted: #45556c;
+  --color-subtle: #62748e;
+  --color-line: #e2e8f0;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c4a;
+  --color-whatsapp-deep: #0e6f3b;
+
+  --font-sans: var(--font-plex), "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 43 / 0.04), 0 8px 24px -12px rgb(15 23 43 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 43 / 0.04), 0 24px 48px -24px rgb(9 58 70 / 0.35);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss02";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-brand-800 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-700;
+  }
+  img,
+  video {
+    @apply max-w-full;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout & typography utilities
+------------------------------------------------------------------- */
+@utility container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-brand-700;
+  &::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-60;
+  }
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@utility lead {
+  @apply text-[1.0625rem] leading-relaxed text-muted md:text-lg;
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+------------------------------------------------------------------- */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-300 select-none;
+  transition-timing-function: var(--ease-out-expo);
+  & svg {
+    @apply size-4 shrink-0 transition-transform duration-300;
+  }
+  &:hover svg.arrow {
+    transform: translateX(3px);
+  }
+}
+@utility btn-primary {
+  @apply bg-brand-800 text-white hover:bg-brand-900 hover:shadow-lift;
+}
+@utility btn-light {
+  @apply bg-white text-brand-900 hover:bg-brand-50;
+}
+@utility btn-outline {
+  @apply border border-brand-800/25 text-brand-900 hover:border-brand-800 hover:bg-brand-800 hover:text-white;
+}
+@utility btn-outline-light {
+  @apply border border-white/35 text-white hover:border-white hover:bg-white hover:text-brand-900;
+}
+@utility btn-whatsapp {
+  @apply bg-whatsapp-dark text-white hover:bg-whatsapp-deep;
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease-out-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reveal-on-scroll (driven by <Reveal/>; content is visible without JS)
+------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="fade"] {
+  transform: none;
+}
+.js [data-reveal="image"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 1.2s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="image"] img {
+  transform: scale(1.08);
+  transition: transform 1.6s var(--ease-out-expo);
+}
+.js [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+.js [data-reveal="image"][data-visible="true"] img {
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal="image"],
+  .js [data-reveal="image"] img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/* Article typography */
+.prose-article > * + * {
+  margin-top: 1.25rem;
+}
+.prose-article p,
+.prose-article li {
+  @apply text-[1.0625rem] leading-[1.8] text-muted;
+}
+.prose-article h2 {
+  @apply mt-14 font-display text-[1.875rem] leading-tight font-normal tracking-tight text-ink;
+}
+.prose-article h3 {
+  @apply mt-10 text-sm font-semibold tracking-[0.14em] text-brand-800 uppercase;
+}
+.prose-article ul,
+.prose-article ol {
+  @apply space-y-2 pl-5;
+}
+.prose-article ul {
+  @apply list-disc marker:text-brand-500;
+}
+.prose-article ol {
+  @apply list-decimal marker:text-brand-700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,85 @@
+# Navident Clinic — Website
+
+Redesign of [navidentclinic.com/en](https://navidentclinic.com/en) for Navident Clinic, Rruga Don Bosco, Tirana, Albania.
+
+Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4. Every page is statically generated; only `/api/contact` runs on the server.
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000 → redirects to /en
+npm run build && npm start
+npm run lint       # TypeScript check
+```
+
+Requires Node.js 20.9 or later.
+
+## Environment
+
+Copy `.env.example` to `.env.local`.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and JSON-LD. Defaults to `https://navidentclinic.com`. |
+| `CONTACT_WEBHOOK_URL` | Contact form delivery: the enquiry is POSTed as JSON (Zapier, Make, n8n, CRM…). |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Contact form delivery by email through [Resend](https://resend.com). |
+
+**Contact form.** With no delivery channel configured, `/api/contact` returns `503 not_configured`. The form then says plainly that the message was not sent, and offers to send the same text by WhatsApp or email. It never reports a false success. Server-side validation, a honeypot field and a per-instance rate limit are included.
+
+## Project structure
+
+```
+src/
+  app/
+    [locale]/            Pages (home, treatments, about, clinic, doctors, gallery,
+                         testimonials, blog, contact, privacy, terms)
+    api/contact/         Contact form endpoint
+    sitemap.ts, robots.ts, manifest.ts
+    globals.css          Design tokens (@theme) and utilities
+  components/
+    layout/              Header (sticky, dropdowns, mobile menu), Footer, MobileContactBar
+    sections/            TreatmentCard, TestimonialCard, PostCard, PersonCard, PriceList,
+                         Faq, GalleryGrid (+ lightbox), GalleryTabs, BlogIndex,
+                         ContactForm, CtaBanner, PageHero, HeroVideo, LegalPage
+    ui/                  ButtonLink, Icon, Reveal, SectionHeading, StatCounter, Breadcrumbs, Logo
+  content/
+    site.ts              Contact details, hours, maps, WhatsApp helpers
+    types.ts
+    index.ts             Locale-aware content accessors
+    en/                  Treatments, team, testimonials, gallery, page copy, 34 articles
+  i18n/                  Locale config and UI dictionaries
+  lib/                   Routes, SEO metadata, JSON-LD, formatting, contact validation
+public/
+  images/                Photography from the original site, resized and renamed
+  media/hero.mp4         Hero video from the original site, re-encoded
+```
+
+## Content sources
+
+All content was transcribed from the live site (`/en`, every treatment page, about, clinic, doctors, gallery, testimonials, contact, privacy, terms and all 34 blog articles). Prices, statistics, names, qualifications and reviews are unchanged. Comments in `src/content/**` name the source page.
+
+Treatment FAQs are not written for this site. They are referenced from the clinic's own articles (`faqs: [{ post, index }]` in `treatments.ts`) and resolved at build time, so each one links back to its source article.
+
+## Adding a language
+
+1. Add the code to `locales` in `src/i18n/config.ts`.
+2. Add `src/i18n/dictionaries/<code>.ts`.
+3. Add `src/content/<code>/` mirroring `src/content/en/`, and register it in `src/content/index.ts`.
+
+Routes, `hreflang` alternates and the sitemap pick up the new locale automatically.
+
+## Design system
+
+- **Colours.** The brand colours come from the original CSS: primary `#0f4c5c` (`brand-800`), primary-light `#1a6b7d` (`brand-700`) and accent `#e0f2f1` (`brand-100`). They are extended into a full scale, with warm ivory and sand surfaces.
+- **Type.** IBM Plex Sans is the original brand face. Newsreader is the editorial display serif. The fluid `display-*` utilities set the heading sizes.
+- **Shapes.** Corners are sharp to slightly rounded (2–8px) and buttons are pill-shaped. Shadows are subtle and borders are hairline.
+- **Motion.** `Reveal` uses IntersectionObserver for fades and image reveals. It is skipped without JS and under `prefers-reduced-motion`.
+
+## Open items for the clinic
+
+- **Logo.** The original logo files (`/navident-logo-header.png`, `/navident-logo-white.png`) return 404 on the live server. `src/components/ui/Logo.tsx` renders a typographic wordmark until the official SVG is supplied.
+- **Before/after photos.** The original site has no clinical before/after pairs, so none are shown. The gallery shows the real patient portraits and clinic photography. A "Before & After" category can be added to `src/content/en/gallery.ts` once consented images exist.
+- **Dr. Ardit Tusha.** The original profile has a name, role and photo only. Add a bio when one is available.
+- **Google rating.** The original site links to Google reviews but publishes no rating figure, so none is shown.
+- **Full Mouth Rehabilitation.** The original site has no dedicated treatment page for it. The footer link points to the clinic's article on full-mouth restoration.
