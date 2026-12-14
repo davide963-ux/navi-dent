@@ -61,3 +61,25 @@ export const blogCategories = [
 export function categoryId(label: string): string {
   return blogCategories.find((c) => c.label === label)?.id ?? label.toLowerCase().replace(/\s+/g, "-");
 }
+
+/** Builds 3D teardown items (copy + links) for the given models. */
+export function getTeardownItems(locale: Locale, models: (keyof typeof enPages.teardowns)[]) {
+  const { teardowns } = content[locale].pages;
+  return models.map((key) => {
+    const t = teardowns[key];
+    const treatment = getTreatment(locale, t.treatment)!;
+    const price = `from €${treatment.startingPrice.toLocaleString("en-IE")}${treatment.priceUnit ? ` ${treatment.priceUnit}` : ""}`;
+    return {
+      model: key,
+      tab: t.tab,
+      eyebrow: t.eyebrow,
+      title: t.title,
+      intro: t.intro,
+      parts: t.parts.map((p) => ({ name: p.name, text: p.text })),
+      sceneLabel: t.sceneLabel,
+      ctaHref: `/${locale}/treatments/${treatment.slug}`,
+      ctaLabel: `${treatment.name}, ${price}`,
+      contactHref: `/${locale}/contact?treatment=${treatment.slug}`,
+    };
+  });
+}

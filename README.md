@@ -82,15 +82,22 @@ The visual language is "Porcelain & petrol". It is grounded in the clinic itself
 - **Shape.** Tiered radii: panels `rounded-xl`, media `rounded-lg`, buttons `rounded-sm`. Large panels are inset from the page edges, like the hero frame.
 - **Motion.** There is one orchestrated page-load moment in the hero (CSS in `globals.css`, section "Hero"): the frame opens, the headline lines rise, then the content fades in, with a scroll-linked drift where supported. Treatments are sticky cards that stack as you scroll (desktop only). Reviews change only on user action. Elsewhere there are light `Reveal` fades. Everything respects `prefers-reduced-motion`.
 
-## 3D implant teardown
+## 3D treatment teardowns
 
-The homepage section after the treatments, `src/components/implant/`, is a scroll-driven exploded view of a dental implant. As the visitor scrolls, it separates the crown, abutment screw, abutment and titanium fixture above a jawbone and gum half-section, describes each part, and reassembles them.
+`src/components/teardown/` holds scroll-driven exploded views. As the visitor scrolls, each model comes apart, the description steps through each part, and the model reassembles.
 
-- **Geometry.** Every part is generated in code (`geometry.ts`), so no model files are needed. The fixture and screw have true helical threads, the crown is a deformed superellipsoid with cusps, and the bone/gum is an extruded ridge with a canvas-drawn cancellous texture.
-- **Rendering.** Three.js and `@react-three/fiber`, lit by a procedural `RoomEnvironment`, so no HDRI download is needed.
-- **Performance.** The 3D bundle (~244 KB gzipped) is loaded with `next/dynamic` only when the section approaches the viewport.
-- **Fallbacks.** Under reduced motion it shows a static exploded view with every label. Without WebGL it shows a short message. On mobile the stacked sticky layout shows one part description at a time.
-- **Swapping in real models.** To use real GLB models later, replace the meshes inside each part group in `ImplantScene.tsx`. The explode logic only moves the groups.
+| Model | Parts | Shown on |
+| --- | --- | --- |
+| `implant` | crown, abutment screw, abutment, threaded fixture, jawbone (cross-section), gum | homepage (tab), Dental Implants page |
+| `veneers` | porcelain veneer shell, bonding layer, prepared incisor, scalloped gum with neighbouring teeth | homepage (tab), Veneers page |
+| `bridge` | zirconia crowns, pontic, two prepared anchor teeth, gum and jawbone | homepage (tab), Crowns & Bridges page |
+| `all-on-4` | fixed full-arch bridge, multi-unit abutments, two straight front and two 30°-tilted back implants, translucent jaw and gum | homepage (tab), All-on-4 page |
+
+- **Geometry.** Generated in code (`geometry.ts`): helical threads, a parametric incisor with real proportions, a superellipsoid molar crown, swept arch profiles and an extruded ridge with a canvas bone texture. No model files are needed.
+- **Models.** `models.tsx` describes each model's parts (meshes, highlight materials, explode vector and stagger), framing and rotation. The generic rig in `TeardownScene.tsx` animates any of them.
+- **Copy.** Part copy lives in `src/content/en/pages.ts` (`teardowns`). Clinic facts come only from the matching treatment page.
+- **Performance and fallbacks.** Three.js (~244 KB gzipped) loads only when a teardown approaches the viewport. Under reduced motion every model shows a static exploded view with all labels. Without WebGL a short message is shown instead.
+- **Real models.** To use GLB files later, replace the meshes inside a part's `node`. The explode logic only moves the part groups.
 
 ## Open items for the clinic
 

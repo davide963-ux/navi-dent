@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { resolveLocale, type LocaleParams } from "@/lib/params";
-import { getContent, getPostsBySlugs } from "@/content";
+import { getContent, getPostsBySlugs, getTeardownItems } from "@/content";
 import { site, whatsappHref, whatsappMessages } from "@/content/site";
 import { lp, routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +17,7 @@ import { ReviewCarousel } from "@/components/sections/ReviewCarousel";
 import { PersonCard } from "@/components/sections/PersonCard";
 import { PostCard } from "@/components/sections/PostCard";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { ImplantTeardown } from "@/components/implant/ImplantTeardown";
+import { Teardown } from "@/components/teardown/Teardown";
 
 type Props = { params: LocaleParams };
 
@@ -106,16 +106,9 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* Implant teardown (3D, scroll-driven) */}
+      {/* 3D treatment teardowns (scroll-driven, tabbed) */}
       <div className="bg-paper">
-        <ImplantTeardown
-          parts={home.teardown.parts}
-          title={home.teardown.title}
-          intro={home.teardown.intro}
-          treatmentHref={lp(locale, routes.treatment("dental-implants"))}
-          priceLabel={`from ${formatEuro(c.treatments.find((t) => t.slug === "dental-implants")!.startingPrice)}`}
-          contactHref={`${contact}?treatment=dental-implants`}
-        />
+        <Teardown items={getTeardownItems(locale, ["implant", "veneers", "bridge", "all-on-4"])} />
       </div>
 
       {/* Patient stories */}

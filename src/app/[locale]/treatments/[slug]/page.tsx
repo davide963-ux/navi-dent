@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { locales } from "@/i18n/config";
-import { getContent, getPostsBySlugs, getTreatment, resolveFaqs, storiesForCaseStudies } from "@/content";
+import { getContent, getPostsBySlugs, getTeardownItems, getTreatment, resolveFaqs, storiesForCaseStudies } from "@/content";
+import { Teardown } from "@/components/teardown/Teardown";
 import { site, treatmentWhatsappText, whatsappHref } from "@/content/site";
 import { resolveLocale } from "@/lib/params";
 import { lp, routes } from "@/lib/routes";
@@ -23,6 +24,9 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
+
+/** Treatments with a 3D teardown. */
+const TEARDOWN_FOR = { "dental-implants": "implant", veneers: "veneers", "crowns-bridges": "bridge", "all-on-4": "all-on-4" } as const;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => getContent(locale).treatments.map((t) => ({ locale, slug: t.slug })));
@@ -129,6 +133,12 @@ export default async function TreatmentPage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+
+      {t.slug in TEARDOWN_FOR ? (
+        <div className="bg-paper">
+          <Teardown items={getTeardownItems(locale, [TEARDOWN_FOR[t.slug as keyof typeof TEARDOWN_FOR]])} />
+        </div>
+      ) : null}
 
       {/* Body */}
       <div className="container-x section-y grid gap-16 lg:grid-cols-12 lg:gap-20">

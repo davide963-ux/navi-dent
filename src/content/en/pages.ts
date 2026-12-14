@@ -62,23 +62,6 @@ export const home = {
       },
     ],
   },
-  /**
-   * Implant teardown. Part descriptions follow the reference infographic supplied
-   * by the client; clinic-specific facts are from /en/treatments/crowns-bridges
-   * (in-house lab) and /en/treatments/all-on-4 (CE-certified, implant passport).
-   */
-  teardown: {
-    title: "See how each part works together to replace a missing tooth.",
-    intro: "Scroll to take a dental implant apart, part by part, then watch it go back together.",
-    parts: [
-      { name: "Dental crown", text: "The visible part that looks like your tooth. Ours are crafted in our in-house laboratory." },
-      { name: "Abutment screw", text: "Secures the abutment to the fixture." },
-      { name: "Abutment", text: "Connects the crown to the implant." },
-      { name: "Implant fixture", text: "Titanium post that integrates with your jawbone. CE-certified, with an implant passport." },
-      { name: "Jawbone", text: "Provides a strong foundation and holds the implant securely." },
-      { name: "Gum tissue", text: "Protects the implant and supports healthy healing." },
-    ],
-  },
   finalCta: {
     title: "Begin your journey to a perfect smile.",
     text: "Receive a comprehensive treatment plan and cost estimate from our medical team based on global clinical standards.",
@@ -310,3 +293,70 @@ export const legal = {
     ],
   },
 };
+
+/**
+ * 3D teardowns. Part names and generic roles follow the client's reference
+ * infographic; clinic-specific facts are taken from the treatment pages:
+ * /en/treatments/dental-implants, /veneers, /crowns-bridges, /all-on-4.
+ */
+export const teardowns = {
+  implant: {
+    treatment: "dental-implants",
+    tab: "Implant",
+    eyebrow: "Dental implants, taken apart",
+    title: "See how each part works together to replace a missing tooth.",
+    intro: "Scroll to take a dental implant apart, part by part, then watch it go back together.",
+    sceneLabel: "3D model of a dental implant: crown, abutment screw, abutment and titanium fixture in the jawbone beneath the gum",
+    parts: [
+      { name: "Dental crown", text: "The visible part that looks like your tooth. Ours are crafted in our in-house laboratory." },
+      { name: "Abutment screw", text: "Secures the abutment to the fixture." },
+      { name: "Abutment", text: "Connects the crown to the implant." },
+      { name: "Implant fixture", text: "Titanium post that integrates with your jawbone. CE-certified, with an implant passport." },
+      { name: "Jawbone", text: "Provides a strong foundation and holds the implant securely." },
+      { name: "Gum tissue", text: "Protects the implant and supports healthy healing." },
+    ],
+  },
+  veneers: {
+    treatment: "veneers",
+    tab: "Veneers",
+    eyebrow: "Porcelain veneers, taken apart",
+    title: "A thin porcelain shell, bonded to the front of the tooth.",
+    intro: "Scroll to lift a veneer away from the tooth and see the layers that make up the result.",
+    sceneLabel: "3D model of a front tooth with a porcelain veneer, bonding layer and prepared tooth separating",
+    parts: [
+      { name: "Porcelain veneer", text: "A thin E-max porcelain shell, crafted in our in-house laboratory, that covers the front surface of the tooth." },
+      { name: "Bonding layer", text: "Bonds the veneer firmly to the front surface of the tooth." },
+      { name: "Prepared tooth", text: "Your natural tooth, prepared conservatively so the veneer sits naturally." },
+      { name: "Gum tissue", text: "Frames the tooth; the veneer is shaped to sit in harmony with your gum line." },
+    ],
+  },
+  bridge: {
+    treatment: "crowns-bridges",
+    tab: "Crowns & bridges",
+    eyebrow: "A dental bridge, taken apart",
+    title: "Replacing a missing tooth by anchoring to the teeth either side.",
+    intro: "Scroll to lift a three-unit bridge off its anchor teeth. Crowns are made in zirconia or E-max in our in-house laboratory.",
+    sceneLabel: "3D model of a three-unit dental bridge lifting off two prepared anchor teeth",
+    parts: [
+      { name: "Crowns", text: "Caps that completely cover the two anchor teeth, restoring their shape, size and function." },
+      { name: "Pontic", text: "The replacement tooth that fills the gap, joined to the crowns on either side." },
+      { name: "Prepared anchor teeth", text: "The neighbouring teeth, shaped so the bridge can anchor securely to them." },
+      { name: "Gum and jawbone", text: "Support the anchor teeth; the pontic sits gently on the gum." },
+    ],
+  },
+  "all-on-4": {
+    treatment: "all-on-4",
+    tab: "All-on-4",
+    eyebrow: "All-on-4, taken apart",
+    title: "A full arch of fixed teeth on just four implants.",
+    intro: "Scroll to lift the fixed bridge away and see the four implants beneath, two straight and two angled.",
+    sceneLabel: "3D model of a full dental arch: fixed bridge and multi-unit abutments lifting off four implants in a translucent jaw",
+    parts: [
+      { name: "Fixed full-arch bridge", text: "A fixed, non-removable arch of teeth. A temporary bridge is fitted within 24 hours; the final one after about 2–3 months." },
+      { name: "Multi-unit abutments", text: "Connect the bridge to the four implants." },
+      { name: "Two straight front implants", text: "Placed upright at the front of the jaw." },
+      { name: "Two angled back implants", text: "Tilted to make the most of the available bone, avoiding bone grafting in most cases." },
+      { name: "Jawbone and gum", text: "The implants fuse with the bone over about 2–3 months (osseointegration)." },
+    ],
+  },
+} as const;
